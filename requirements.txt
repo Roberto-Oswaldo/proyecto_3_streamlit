@@ -1,3 +1,6 @@
-streamlit
-pandas
-flake8
+# streamlit: crea la pagina web (tabs, formularios, selectores y grafica)
+streamlit==1.68.0
+# pandas: arma la tabla de conexiones que se muestra en pantalla
+pandas==3.0.6
+# flake8: revisa que el codigo cumpla el estilo PEP 8
+flake8==7.5.0

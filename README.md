@@ -1,9 +1,45 @@
-# Proyecto 3: Interfaz Web con Streamlit
+# Proyecto 4: Red de transporte con SQLite
 
-Aplicación web en Streamlit para una red de transporte. Permite ver la red
-en una tabla, registrar nuevos tramos en `nodos.csv` y calcular la ruta más
-corta con Dijkstra. Usa el backend del Proyecto 2 (`grafo.py` e
-`io_handler.py`).
+Es una página web hecha con Streamlit para manejar una red de transporte.
+Cada lugar es un nodo y cada tramo une dos lugares con un peso (la
+distancia). Con la página puedo registrar tramos nuevos, ver todos los
+tramos en una tabla y calcular la ruta más corta entre dos lugares con el
+algoritmo de Dijkstra.
+
+En los proyectos anteriores los datos se guardaban en `nodos.csv`. Ahora se
+guardan en una base de datos SQLite (`nodos.db`).
+
+## Cómo funciona
+
+- Al abrir la página se leen los datos de la base una sola vez y se guardan
+  en la memoria de la sesión.
+- Cada vez que registro un tramo, se guarda en la base y la memoria se
+  actualiza al momento, así que los selectores y la tabla siempre muestran
+  lo último.
+- Para calcular una ruta elijo origen y destino de una lista (no se escribe
+  a mano, así no hay errores de dedo) y el programa muestra el camino y el
+  costo total.
+- La base tiene dos tablas: `nodos` (cada lugar una sola vez) y `conexiones`
+  (los tramos, que apuntan a los nodos por su id). Para mostrar nombres en
+  vez de ids, las consultas usan `JOIN`.
+- La base no deja guardar pesos de cero o negativos, tramos repetidos,
+  tramos de un lugar a sí mismo ni nombres vacíos. Si algo así llega, la
+  página muestra un aviso en lugar de romperse.
+
+## Archivos
+
+- `app.py`: la página (no sabe nada de la base de datos).
+- `db_handler.py`: todo lo de SQLite y pandas.
+- `grafos.py`: las clases del grafo y el algoritmo de Dijkstra.
+- `nodos.db`: la base de datos con datos de prueba.
+- `requirements.txt`: las librerías y su versión.
+
+## Herramientas
+
+- Python 3.14
+- Streamlit, pandas y flake8 (versiones en `requirements.txt`)
+- SQLite con el módulo `sqlite3` de Python
+- DBeaver para revisar las tablas, las llaves foráneas y los registros
 
 ## Cómo ejecutarlo
 
@@ -14,29 +50,14 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-La versión de consola del Proyecto 2 sigue disponible con
-`python main.py`. Para revisar el estilo:
+Para revisar el estilo del código:
 
 ```
 flake8 .
 ```
 
-## Archivos
+## Conclusión de la materia
 
-- `app.py`: interfaz visual en Streamlit (pestañas: Calcular ruta,
-  Registrar tramo y Ver red).
-- `main.py`: menú de consola del Proyecto 2.
-- `grafo.py`: clases `Nodo` y `Grafo`, y la función `dijkstra`.
-- `io_handler.py`: lectura y escritura de `nodos.csv`.
-- `nodos.csv`: datos de la red (`Origen,Destino,Peso`).
-- `requirements.txt`: dependencias del proyecto.
-
-## Notas
-
-- El grafo se lee del CSV una sola vez por sesión (`st.session_state`) y
-  cada tramo nuevo se guarda en el archivo y en memoria.
-- Las conexiones son bidireccionales.
-- Los pesos deben ser números no negativos.
-- Los errores (peso inválido, nodo inexistente, falta de permisos) se
-  muestran como avisos en pantalla, sin tracebacks.
-- Las filas dañadas del CSV se omiten y la app avisa cuántas fueron.
+(Escribe aquí tu reflexión personal. Cuenta qué aprendiste en Programación
+III durante el semestre, qué temas o dinámicas te gustaron más, qué no te
+gustó y qué crees que se puede mejorar.)

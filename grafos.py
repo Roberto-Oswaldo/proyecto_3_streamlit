@@ -1,6 +1,6 @@
 # Titulo: Grafo y algoritmo de Dijkstra
 # Autor: Roberto Oswaldo Bañuelos Gallo
-# Fecha: 16 de noviembre de 2026
+# Fecha: 1 de diciembre de 2026
 # Descripcion: Clases Nodo y Grafo y calculo de ruta minima con Dijkstra
 """Clases del grafo (Nodo, Grafo) y algoritmo de Dijkstra."""
 import heapq
@@ -44,8 +44,8 @@ class Grafo:
             raise ValueError("Los nombres de nodo no pueden estar vacios.")
         if origen == destino:
             raise ValueError("Origen y destino no pueden ser iguales.")
-        if not math.isfinite(peso) or peso < 0:
-            raise ValueError("El peso debe ser un numero no negativo.")
+        if not math.isfinite(peso) or peso <= 0:
+            raise ValueError("El peso debe ser un numero positivo.")
         nodo_a = self._nodos.setdefault(origen, Nodo(origen))
         nodo_b = self._nodos.setdefault(destino, Nodo(destino))
         nodo_a.conectar(nodo_b, peso)
