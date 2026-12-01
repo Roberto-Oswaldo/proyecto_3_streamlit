@@ -58,6 +58,5 @@ flake8 .
 
 ## Conclusión de la materia
 
-(Escribe aquí tu reflexión personal. Cuenta qué aprendiste en Programación
-III durante el semestre, qué temas o dinámicas te gustaron más, qué no te
-gustó y qué crees que se puede mejorar.)
+en este curso de programacion aprendi muchas cosas nuevas sobre el tema como buenas practicas en programacion, aprendi sobre funciones mas a detalles, aprendi sobre github, aprendi sobre tambien como las diferentes librerias de python fue un muy buen curso y me servira para mi futuro, siento que el curso no necesita mejoras y tal cual esta muy bien 
+
